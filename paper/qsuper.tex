@@ -1,0 +1,444 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,enumitem,longtable}
+\usepackage[margin=1in]{geometry}
+\usepackage{caption}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Phin}{\Phi_n(q)}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Leg}[2]{\left(\frac{#1}{#2}\right)}
+\newcommand{\gauss}[2]{\begin{bmatrix}#1\\#2\end{bmatrix}_q}
+
+\title[$q$-supercongruences for Au's $q$-analogues]{Cyclotomic $q$-supercongruences for Au's $q$-analogues of the Gourevich and Guillera series}
+\author{}
+\date{Draft, 4 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+K.~C.~Au recently obtained $q$-analogues of many Ramanujan-type $1/\pi^k$ series from $q$-Wilf--Zeilberger seeds. We study the truncations of two of them at roots of unity. For Au's $q$-analogue of Gourevich's $1/\pi^3$ series we prove
+\[
+\sum_{k=0}^{n-1}T_k(q)\equiv(-1)^{\frac{n-1}{2}}\,\frac{q^{1-n}(1-q^n)^3}{1+q^n}\pmod{[n]^3\Phi_n(q)^4}
+\]
+for every odd $n>1$. This is a congruence modulo the seventh power of a cyclotomic polynomial, and its $q\to1$ limit at a prime $p$ is Au's congruence $\sum_{k<p}t_k\equiv(\frac{-1}{p})p^3\pmod{p^7}$. For Au's $q$-analogue of Guillera's series $\sum(-1)^k(\frac12)_k^5(20k^2+8k+1)/(k!^5 4^k)=8/\pi^2$ we prove a congruence modulo $[n]^2\Phi_n(q)^3$ whose right-hand side contains the Gaussian binomial $\gauss{2n-1}{n-1}$. The proofs combine single-row identities coming from $q$-WZ pairs (one of them new), expansions in the uniformizer $q^n-1$ at primitive roots of unity, and a residue-pairing argument. Parts of the argument at $\Phi_n(q)$ are computer-assisted, through symbolic computations in $n$ that we describe in detail.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A Ramanujan-type series $\sum_k t_k=C/\pi^r$ often has a $p$-adic counterpart: its truncation $S(p)=\sum_{k<p}t_k$ is congruent to $\pm p^r$ modulo a high power of $p$~\cite{Zud09}. Guo and Zudilin showed that many such congruences come from $q$-congruences modulo powers of cyclotomic polynomials, proved by ``creative microscoping''~\cite{GZ19}. The deepest such $q$-congruences in the literature appear to be modulo $\Phi_n(q)^5$; see for example~\cite{GS19}.
+
+K.~C.~Au~\cite{AuJSC,Au} built $q$-analogues of a large family of $1/\pi^r$ series from \emph{WZ-seeds}. He expected the corresponding $p$-adic congruences to follow from analysing these $q$-series at roots of unity, but did not carry this out. In a companion paper~\cite{Anon} we proved the $p$-adic congruences directly, by single-row WZ identities and long $p$-adic computations. Here we prove the $q$-analogues.
+
+Throughout, $n>1$ is odd, $m=(n-1)/2$, $[n]=(1-q^n)/(1-q)$, and $\Phi_n(q)$ is the $n$-th cyclotomic polynomial.
+
+\subsection{Gourevich's series}
+Au's $q$-analogue~\cite[Example~XVII]{Au} of
+\[
+\sum_k\frac{(\frac12)_k^7}{k!^7}\frac{(6k+1)(28k^2+8k+1)}{64^k}=\frac{32}{\pi^3}
+\]
+is $\sum_kT_k(q)=(q;q^2)_\infty^4/\bigl((q^2;q^4)_\infty^2(q^4;q^4)_\infty^6\bigr)$, where
+\begin{equation}\label{eq:T17}
+T_k(q)=\frac{q^{2k^2}(1-q^{6k+1})\,(1+q^{4k}+q^{2k+1}-6q^{6k+1}+q^{8k+2}+q^{10k+1}+q^{12k+2})\,(q^4;q^4)_{2k}\,(q;q^2)_k^8}{(1+q^{4k})(1+q^{2k+1})\,(q^2;q^2)_{2k}^2\,(q^4;q^4)_k^6}.
+\end{equation}
+
+\begin{theoremA}
+For every odd $n>1$,
+\[
+\sum_{k=0}^{n-1}T_k(q)\equiv(-1)^{m}\,\frac{q^{1-n}(1-q^n)^3}{1+q^n}\pmod{[n]^3\,\Phi_n(q)^4}.
+\]
+The same congruence holds modulo $\Phi_n(q)^7$ for the sum over $0\le k\le m$.
+\end{theoremA}
+
+The modulus has exact order $7$ at $\Phi_n(q)$: we checked that the congruence fails modulo $\Phi_n(q)^8$ for $n=3,5,\dots,13$, and that the next coefficient is nonzero for all tested $n\le71$. This matches the classical picture, where the next term $-3p^7E_{p-5}$~\cite{Anon} involves an Euler number and has no $q$-analogue of this shape.
+
+\begin{corollary}\label{cor:Au}
+For every prime $p\ge5$, $\displaystyle\sum_{k=0}^{p-1}\frac{(\frac12)_k^7}{k!^7}\frac{(6k+1)(28k^2+8k+1)}{64^k}\equiv\Leg{-1}{p}p^3\pmod{p^7}$.
+\end{corollary}
+This is Au's conjecture~\cite{Au}. It was proved in the stronger form $\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}$ in~\cite{Anon}; the point of Corollary~\ref{cor:Au} is that it now follows from a $q$-congruence valid for all odd $n$.
+
+\subsection{Guillera's series}
+Au's $q$-analogue~\cite[Example~VII]{Au} of
+\[
+\sum_k(-1)^k\frac{(\frac12)_k^5}{k!^5}\frac{20k^2+8k+1}{4^k}=\frac{8}{\pi^2}
+\]
+is $\sum_kT^{\rm VII}_k(q)=(q;q^2)_\infty^4/(q^2;q^2)_\infty^4$, where
+\begin{equation}\label{eq:T7}
+T^{\rm VII}_k(q)=\frac{(-1)^kq^{k^2}\,(1+q^{2k+1}-4q^{4k+1}+q^{6k+1}+q^{8k+2})\,(q;q^2)_k^6}{(1+q^{2k+1})\,(q^2;q^2)_{2k}\,(q^2;q^2)_k^4}.
+\end{equation}
+
+\begin{theoremB}
+For every odd $n>1$,
+\[
+\sum_{k=0}^{n-1}T^{\rm VII}_k(q)\equiv\frac{q^{(1-n)/2}(1-q^n)^2}{1+q^{n^2}}\gauss{2n-1}{n-1}\pmod{[n]^2\,\Phi_n(q)^3}.
+\]
+\end{theoremB}
+
+The Gaussian binomial is essential: with $q^{(1-n)/2}(1-q^n)^2/(1+q^n)$ in place of the right-hand side, the congruence holds only modulo $\Phi_n(q)^4$. The Gaussian binomial supplies the $(n^2-1)/24$ term of Straub's $q$-analogue of Wolstenholme's congruence~\cite{Straub}. In the proof this term appears as a full sum over the nontrivial $n$-th roots of unity (Section~\ref{sec:B}).
+
+\begin{corollary}\label{cor:VII}
+For every prime $p\ge5$, $\displaystyle\sum_{k=0}^{p-1}(-1)^k\frac{(\frac12)_k^5}{k!^5}\frac{20k^2+8k+1}{4^k}\equiv p^2\pmod{p^5}$.
+\end{corollary}
+The stronger congruence $p^2-\frac76p^5B_{p-3}\pmod{p^6}$ is proved in~\cite{Anon}; as with Corollary~\ref{cor:Au}, the new content here is the $q$-analogue.
+
+\subsection{Method}
+Both proofs follow the same plan.
+\begin{enumerate}[leftmargin=*]
+\item A $q$-WZ pair gives an exact \emph{single-row identity}: the truncated sum equals a finite sum of closed products (Sections~\ref{sec:rowA} and~\ref{sec:B}). For Theorem~A this is Au's pair after a theta-function regularization. For Theorem~B the pair is new.
+\item Counting cyclotomic factors gives the exact $\Phi_d(q)$-adic order of every term of the row (Lemmas~\ref{lem:valA}, \ref{lem:halfrow} and~\ref{lem:valB}). These counts are elementary and prove the congruences at the proper divisors $d$ of $n$.
+\item At $\Phi_n(q)$ one term of the row has low order and all others have higher order. The congruence becomes an identity between Taylor coefficients in the uniformizer $x=q^n-1$ at a primitive $n$-th root of unity $\zeta$ (Section~\ref{sec:local}).
+\item These coefficients are sums over residues $r\bmod n$ of polynomials in $h_r=\zeta^r/(1-\zeta^r)$. After pairing $r$ with $n-r$, they reduce either to rational numbers or to the classical full sums $\sum_{r=1}^{n-1}\zeta^r/(1-\zeta^r)^2=-(n^2-1)/12$. The reduction is carried out symbolically in $n$, separately for each class $n\bmod 8$.
+\end{enumerate}
+
+Step~4 is computer-assisted. Appendix~\ref{app:data} records the certificates: for each class of $n$, the residue data, exponents and constants produced by the computation, so that a reader can check them independently.
+
+\section{Expansions at roots of unity}\label{sec:local}
+
+Let $\zeta$ be a primitive $n$-th root of unity. The local ring $\mathbb{Q}[q]_{(\Phi_n)}$ is a discrete valuation ring with residue field $\mathbb{Q}(\zeta)$. Since $\Phi_n(q)$ divides $q^n-1$ exactly once, $x:=q^n-1$ is a uniformizer, and the completion is $\mathbb{Q}(\zeta)[[x]]$. In this completion
+\[
+q=\zeta(1+x)^{1/n}
+\]
+is the unique $n$-th root of $1+x$ that reduces to $\zeta$.
+
+For $A\in\mathbb{Q}(q)$ with $\Phi_n$-adic order $v$, write $A=x^v\lc(A)\exp\bigl(\sum_{j\ge1}b_j(A)x^j\bigr)$, with $\lc(A)\in\mathbb{Q}(\zeta)^\times$ the \emph{leading coefficient}. A congruence $A\equiv B\pmod{\Phi_n^N}$ between elements of order $\ge0$ is equivalent to the agreement of their expansions up to $x^{N-1}$. Since $A-B\in\mathbb{Q}(q)$, it is enough to check this at a single $\zeta$.
+
+\begin{lemma}\label{lem:factor}
+Let $e\in\mathbb{Z}$, $\lambda=e/n$ and $h=\zeta^e/(1-\zeta^e)$.
+\begin{enumerate}[leftmargin=*]
+\item If $n\nmid e$, then $1-q^e=(1-\zeta^e)\bigl(1-h\,u\bigr)$ with $u=(1+x)^\lambda-1$. Hence
+\begin{multline*}
+\log\frac{1-q^e}{1-\zeta^e}=-\lambda h\,x-\Bigl(\tbinom{\lambda}{2}h+\tfrac{\lambda^2}{2}h^2\Bigr)x^2\\-\Bigl(\tbinom{\lambda}{3}h+\lambda\tbinom{\lambda}{2}h^2+\tfrac{\lambda^3}{3}h^3\Bigr)x^3+O(x^4).
+\end{multline*}
+\item If $e=sn$ with $s\ne0$, then $1-q^e=-s\,x\bigl(1+\frac{s-1}{2}x+\frac{(s-1)(s-2)}{6}x^2+\cdots\bigr)$, with rational coefficients.
+\item $q^c=\zeta^c(1+x)^{c/n}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{lemma}[pairing]\label{lem:pair}
+Let $h_r=\zeta^r/(1-\zeta^r)$. Then $h_{n-r}=-1-h_r$, $(1-\zeta^{n-r})=-\zeta^{-r}(1-\zeta^r)$, and
+\[
+\sum_{r=1}^{n-1}h_r=-\frac{n-1}{2},\qquad\sum_{r=1}^{n-1}h_r(1+h_r)=\sum_{r=1}^{n-1}\frac{\zeta^r}{(1-\zeta^r)^2}=-\frac{n^2-1}{12},\qquad\prod_{r=1}^{n-1}(1-\zeta^r)=n.
+\]
+Moreover $\sum_{s^n=1,\,s\ne1}s/(1+s)^2=(n^2-1)/4$.
+\end{lemma}
+
+\begin{proof}
+The first identities are standard. For the last one, put $u=-s$. Then $u$ runs over the roots of $u^n=-1$ other than $u=-1$. Subtracting the sum of $u/(1-u)^2$ over the $n$-th roots of unity from the sum over the $2n$-th roots of unity gives $-n^2/4$, and the term $u=-1$ contributes $-1/4$.
+\end{proof}
+
+A product $\prod(1-q^{e})^{\mu_e}$ therefore has an expansion whose coefficients are sums over residues $r=e\bmod n$ of polynomials in $h_r$, with coefficients polynomial in $\lambda=e/n$. We call this \emph{residue bookkeeping}. Moving every residue $r>n/2$ to $n-r$ by Lemma~\ref{lem:pair} produces, for each $r\in[1,m]$, a single polynomial $P_r(h_r)$. If $P_r$ is constant for all but finitely many explicit $r$, the coefficient is an explicit element of $\mathbb{Q}(\zeta)$.
+
+\section{The single row for Theorem A}\label{sec:rowA}
+
+Au proves~\eqref{eq:T17} from the seed $\mathsf{Seed9}_{q^2}(1-2n,\frac12-n,\frac12-n,k+n)$~\cite[Example~XVII]{Au}, with
+\begin{multline*}
+F(n,k)=\frac{(1-q^{8k+4})(1-q^{4n})^4(1-q^{4n-2})(1-q^{4n-4k})^2\,q^{2n^2-4k}}{(1-q^{4k})^2(1-q^{8n})(1-q^{2n-4k-3})^2(1-q^{2n-4k-1})^2}\\
+\times\frac{(q^4;q^4)_{2n}(q;q^2)_n^4(q^{1-4k};q^2)_n^2(q^{4k+1};q^2)_n^2}{(q^2;q^2)_{2n}^2(q^4;q^4)_n^2(q^{4-4k};q^4)_n^2(q^{4k+4};q^4)_n^2}
+\end{multline*}
+and $G=F\cdot\rho$ for an explicit rational certificate $\rho$ (loc.\ cit.). We verified the relation $F(n+1,k)-F(n,k)=G(n,k+1)-G(n,k)$ symbolically, as an identity of rational functions in $q$, $q^n$ and $q^k$.
+
+\subsection{Regularization}
+The factor $(1-q^{4k})^{-2}$ is the $q$-analogue of the factor $\pi^2/\sin^2\pi k$ removed in~\cite[\S8]{Anon}. Let $\theta(z;p)=(z;p)_\infty(p/z;p)_\infty$, and put $M(k)=\theta(q^{4k};q^4)^2q^{4k^2-4k}$. From $\theta(pz;p)=-z^{-1}\theta(z;p)$ we get $M(k+1)=M(k)$. Hence $(\hat F,\hat G)=(MF,MG)/(q^4;q^4)_\infty^4$ is again a WZ pair. At integer $k$,
+\begin{equation}\label{eq:Fhat}
+\hat F(n,k)=F(n,k)\,(1-q^{4k})^2(q^{4+4k};q^4)_n^2(q^{4-4k};q^4)_n^2\cdot\frac{q^{4k^2-4k}}{(q^4;q^4)_{n+k}^2(q^4;q^4)_{n-k}^2},
+\end{equation}
+which is a finite product and vanishes for $k>n$.
+
+\begin{proposition}[row identity]\label{prop:rowA}
+$\hat G(n,0)=-q^4T_n(q)$, $\hat F(0,k)=0$, and for every $N\ge1$
+\[
+\sum_{k=0}^{N-1}T_k(q)=q^{-4}\sum_{k=0}^{N-1}\hat F(N,k).
+\]
+\end{proposition}
+
+\begin{proof}
+Sum the WZ relation over $0\le n<N$ and $k\ge0$, and telescope. The value of $\hat G(n,0)$ is a direct simplification.
+\end{proof}
+
+\subsection{Valuations}
+
+\begin{lemma}\label{lem:valA}
+Let $d\mid n$ with $1<d<n$. For $0\le k\le n-1$,
+\[
+\ord_{\Phi_d}\hat F(n,k)=5+[d\mid 2k+1]-2\bigl([d\mid4k+1]+[d\mid4k+3]\bigr)\ \ge\ 3.
+\]
+\end{lemma}
+
+\begin{proof}
+$\Phi_d$ divides $1-q^e$ exactly when $d\mid e$, and then exactly once. Put $u=n/d$.
+\begin{itemize}[leftmargin=*]
+\item \emph{Numerator.} $(q^4;q^4)_{2n}$ contributes $2u$ and $(q;q^2)_n^4$ contributes $4u$. Each of $(q^{1-4k};q^2)_n^2$ and $(q^{4k+1};q^2)_n^2$ contributes $2u$, since each is a run of $n$ consecutive odd integers and so contains exactly $u$ odd multiples of $d$. The factor $(1-q^{4n})^4$ contributes $4$, $1-q^{8k+4}$ contributes $[d\mid2k+1]$, and $(1-q^{4n-4k})^2$ contributes $2[d\mid k]$.
+\item \emph{Denominator.} $(q^2;q^2)_{2n}^2$ contributes $4u$ and $(q^4;q^4)_n^2$ contributes $2u$. The factors $(q^4;q^4)_{n\pm k}^2$ contribute $2(u+\lfloor k/d\rfloor)+2(u-\lceil k/d\rceil)$, and $1-q^{8n}$ contributes $1$. The two pole factors contribute $2[d\mid4k+3]+2[d\mid4k+1]$.
+\end{itemize}
+The terms in $u$ cancel, and $\lceil k/d\rceil-\lfloor k/d\rfloor=1-[d\mid k]$. Since $d$ is odd, it cannot divide both $4k+1$ and $4k+3$.
+\end{proof}
+
+\begin{lemma}\label{lem:halfrow}
+Let $N=(n+1)/2$. Then $\ord_{\Phi_n}\hat F(N,k)=6$ for $0\le k<m$, and $\ord_{\Phi_n}\hat F(N,m)=3$. Moreover, $\ord_{\Phi_n}T_k(q)\ge7$ for $m<k<n$.
+\end{lemma}
+
+\begin{proof}
+For $k<m$, the factors divisible by $\Phi_n$ are: one in $(q^4;q^4)_{n+1}$, four in $(q;q^2)_N^4$, two in whichever of $(q^{1-4k};q^2)_N^2$ and $(q^{4k+1};q^2)_N^2$ contains $\pm n$ (exactly one does), and one in $1-q^{4N-2}=1-q^{2n}$. Against these, $(q^2;q^2)_{n+1}^2$ contributes $2$ in the denominator. This gives $1+4+2+1-2=6$. For $k=m$ the count is $1+1+4+2-2-2-2+1=3$; here $1-q^{8k+4}=1-q^{4n}$ and the pole factor $(1-q^{-n})^2$ enter. For $k>m$, $(q;q^2)_k^8$ contributes $8$, $(q^4;q^4)_{2k}$ contributes $1$, and $(q^2;q^2)_{2k}^2$ contributes $2$ in the denominator.
+\end{proof}
+
+Consequently $\sum_{k<n}T_k\equiv\sum_{k\le m}T_k\pmod{\Phi_n^7}$, and by Proposition~\ref{prop:rowA} with $N=m+1$,
+\begin{equation}\label{eq:halfrow}
+\sum_{k\le m}T_k(q)=\underbrace{q^{-4}\hat F(m+1,m)}_{\text{top term, order }3}+\sum_{k<m}\underbrace{q^{-4}\hat F(m+1,k)}_{\text{order }6}.
+\end{equation}
+
+\section{Proof of Theorem A}\label{sec:A}
+
+Let $R=(-1)^mq^{1-n}(1-q^n)^3/(1+q^n)$. By Lemma~\ref{lem:valA} and Proposition~\ref{prop:rowA}, both sides of Theorem~A are $\equiv0\pmod{\Phi_d^3}$ for every $d\mid n$ with $1<d<n$. It remains to prove the congruence modulo $\Phi_n^7$, and by~\eqref{eq:halfrow} we may use the half sum. Write the top term as $R\exp(b_1x+b_2x^2+b_3x^3+O(x^4))$, and let $K_k=\lc\bigl(q^{-4}\hat F(m+1,k)\bigr)$ for $k<m$ and $K_R=\lc(R)$.
+
+\begin{proposition}[the $\Phi_n^6$ layer; computer-assisted]\label{prop:A6}
+$\lc(\mathrm{top}/R)=1$ and $b_1=b_2=0$. Hence $\sum_{k<n}T_k\equiv R\pmod{\Phi_n^6}$.
+\end{proposition}
+
+\begin{proof}[Method]
+$\mathrm{top}/R$ is a product of $17$ blocks of the form $(q^{a};q^{b})_L^{\pm\mu}$ with $b\in\{1,2,4\}$ and $a,L$ affine in $n$ (Appendix~\ref{app:blocksA}). For $n=8t+c$, cutting each block at the windows $[sn,(s+1)n)$ and folding by Lemma~\ref{lem:pair} produces finitely many segments of $[1,m]$. On each segment the residues lie in one class mod $4$, the endpoints are affine in $t$, and the folded polynomial $P_r(h)$ has coefficients polynomial in $(r,t)$. In every class:
+\begin{itemize}[leftmargin=*]
+\item the folded multiplicity vanishes on every segment;
+\item the multiples of $n$ contribute exactly $1$;
+\item the total exponent of $\zeta$ is an integer multiple of $n$, and the total sign exponent is even;
+\item the coefficients of $h$ and $h^2$ at orders $1$ and $2$ vanish identically on every segment;
+\item the constant terms, summed over each segment by Faulhaber's formula, total $0$.
+\end{itemize}
+The data are listed in Table~\ref{tab:A6}. The segmentation agrees with direct residue counting for all classes at $t=2,3,6$, so the argument covers all $n\ge17$. Smaller $n$ are checked by exact polynomial arithmetic.
+\end{proof}
+
+\begin{proposition}[generic leading coefficients]\label{prop:Kgen}
+Let $T(y)=y(1+y)/(1-y)^3$. For $0\le k<m$,
+\[
+K_k/K_R=-4\,T(\zeta^{4k+2}).
+\]
+\end{proposition}
+
+\begin{proof}
+At $q=\zeta$ and $N=(n+1)/2$ we have $q^{2N}=\zeta$. So the ratio $F(N,k+1)/F(N,k)$, which equals $\hat F(N,k+1)/\hat F(N,k)$ by the periodicity of $M$, is a rational function of $\zeta$ and $Y=q^k$. As a rational function of independent variables $\zeta,Y$ it equals $T(\zeta^{4k+6})/T(\zeta^{4k+2})$ (verified symbolically). After the exact cancellations, the remaining factors of the ratio have exponents congruent to $\pm(4k+2)$, $4k+4$, $-(4k+6)$, $8k+4$ or $8k+12$ modulo $n$. For $0\le k\le m-2$ none of these is divisible by $n$: $4k+2$, $4k+4$ and $4k+6$ cannot equal $n$, and the remaining coincidences force $k\ge m-1$. So $K_{k+1}/K_k$ is the value of the ratio at $\zeta$. Finally $K_0/(K_R\,T(\zeta^2))=-4$, by the same bookkeeping as in Proposition~\ref{prop:A6} (Table~\ref{tab:kappa}).
+\end{proof}
+
+\begin{proposition}[the $\Phi_n^7$ layer; computer-assisted]\label{prop:A7}
+$b_3+\sum_{k<m}K_k/K_R=0$.
+\end{proposition}
+
+\begin{proof}[Method]
+The residues $4k+2\bmod n$ ($0\le k<m$) meet every pair $\{r,n-r\}$ exactly once, because $4k+2\equiv-(4k'+2)$ would force $k+k'=n-1$. Folding $T(\zeta^{4k+2})$ onto $r\in[1,m]$ gives $\sigma_r\,P(h_r)$, where $P(h)=h+3h^2+2h^3$ and $\sigma_r=+1$ if $r\bmod4\in\{2,(2-c)\bmod4\}$ and $\sigma_r=-1$ otherwise. In every class $n\equiv c\pmod 8$, the third-order folded polynomial of $\mathrm{top}/R$ equals $4\sigma_rP(h)$ plus a constant, identically on every segment. The constants total $0$. Since these are identities of polynomials in $h$, they also hold at the residues where $\zeta^r$ is a cube root of unity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem A]
+By~\eqref{eq:halfrow} and Propositions~\ref{prop:A6}--\ref{prop:A7}, $\sum_{k<n}T_k-R\equiv K_R\bigl(b_3+\sum_{k<m}K_k/K_R\bigr)x^6\equiv0\pmod{\Phi_n^7}$. The congruences at $\Phi_d^3$ come from Lemma~\ref{lem:valA}. The cyclotomic polynomials involved are pairwise coprime.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:Au}]
+Each $T_k(q)$ with $k<p$ is a ratio of products of cyclotomic polynomials. Every denominator factor $\Phi_d$ with $d\ne p$ has $\Phi_d(1)$ prime to $p$, and the factors $\Phi_p$ in the denominator are cancelled by the numerator. Moreover $T_k(q)=(1-q)^3\bigl(t_k/2+O(1-q)\bigr)$ and $R=(1-q)^3\bigl((-1)^mp^3/2+O(1-q)\bigr)$. Dividing Theorem~A by $(1-q)^3$ and setting $q=1$ gives the claim, since $\Phi_p(1)=p$ and $(-1)^m=\Leg{-1}{p}$.
+\end{proof}
+
+\section{Theorem B: a new $q$-WZ pair}\label{sec:B}
+
+Au's pair for~\eqref{eq:T7} involves a limit $a\to0^+$ and gives an infinite row. Instead we use his five-parameter identity~\cite[Example~VII]{Au} at $q^b=B$, $q^c=B^{-1}$, $d=e=0$. With $B=q^{2k}$ this reads $\sum_n t(n,k)=\mathrm{RHS}(k)$, where
+\[
+t(n,k)=\frac{(-1)^nq^{n^2}\tilde P(n,k)\,(q/B,qB;q^2)_n^2(q;q^2)_n^2}{(1-q^{2+4n})(q^2;q^2)_{2n}(q^2;q^2)_n^2(q^2/B,q^2B;q^2)_n},
+\]
+\[
+\tilde P(n,k)=1-q^{1+4n}(q+B+B^{-1}+2)+q^{1+6n}(2q+qB+qB^{-1}+1)-q^{3+10n}.
+\]
+Put $f(n,k)=t(n,k)/\mathrm{RHS}(k)$, so that $\sum_nf(n,k)=1$.
+
+\begin{proposition}\label{prop:certB}
+With $X=q^{2n}$ and
+\[
+R(n,k)=-\frac{B(X-B)(1+qB)(1-X)^3(1+X)(1+qX)}{q\,(X/q-B)^2\,D},
+\]
+\[
+D=-qB^2X^2+q^2BX^4+qBX^3-2qBX^2+qBX+B-qX^2,
+\]
+we have $f(n,k+1)-f(n,k)=R(n+1,k)f(n+1,k)-R(n,k)f(n,k)$.
+\end{proposition}
+
+\begin{proof}
+Dividing by $f(n,k)$ turns this into an identity of rational functions in $q$, $q^n$ and $B$, which we verified symbolically. The certificate was found by computing $\sum_{j<n}(f(j,k+1)-f(j,k))/f(n,k)$ for $n\le4$ and recognising the pattern.
+\end{proof}
+
+At integer $k\ge1$, $\mathrm{RHS}(k)$ has the factor $(q^{2-2k};q^2)_\infty=0$ in its denominator. Its product with $t(n,k)$ is the finite product
+\[
+F(n,k):=\mathrm{RHS}(0)f(n,k)=t(n,k)\,\frac{(q;q^2)_k\,(q^{2-2k};q^2)_n}{(q^{1-2k};q^2)_k(q^2;q^2)_k(q^2;q^2)_{n-k}},
+\]
+which vanishes for $n<k$; moreover $F(n,0)=T^{\rm VII}_n$. Summing Proposition~\ref{prop:certB} over $n<N$ and $k<N$ gives
+\begin{equation}\label{eq:rowB}
+\sum_{n<N}T^{\rm VII}_n(q)=-\sum_{k=0}^{N-1}R(N,k)F(N,k).
+\end{equation}
+
+\begin{lemma}\label{lem:valB}
+Let $d\mid n$ ($d=n$ allowed). Then
+\[
+\ord_{\Phi_d}\bigl(R(n,k)F(n,k)\bigr)=4-2[d\mid2k+1]+\ord_{\Phi_d}\tilde P(n,k)-\ord_{\Phi_d}D(n,k)\ \ge\ 2.
+\]
+For $d=n$ the order is $2$ at $k=m$ and $4$ otherwise.
+\end{lemma}
+
+\begin{proof}
+The block count is as in Lemma~\ref{lem:valA}. At $q^n=1$, which holds at $\zeta_d$, we have $\tilde P\equiv(1-q)(1-qB)(1-q/B)$ and $D\equiv-q(B-q)(B-q^{-1})$. So $D$ vanishes at $\zeta_d$ only if $d\mid2k\mp1$, and then $\tilde P$ vanishes too. Differentiating along $X=q^{2n}$, $B=q^{2k}$, the derivative of $D$ at $B=q$ is $(1-q^2)(2k-1-4n)$, and at $B=q^{-1}$ it is $-(1-q^2)(4n+2k+1)/q^2$. Neither vanishes at $\zeta_d$, so the zeros of $D$ are simple.
+\end{proof}
+
+Hence both sides of Theorem~B vanish modulo $\Phi_d^2$ for $1<d<n$, and at $\Phi_n$ the row~\eqref{eq:rowB} with $N=n$ has one term of order $2$ (the \emph{middle} term, $k=m$) and $n-1$ terms of order $4$. Let $R_B$ be the right-hand side of Theorem~B, write $\mathrm{mid}/R_B=\exp(b_1x+b_2x^2+O(x^3))$, and let $K_k$ ($k\ne m$) and $K_{R_B}$ be the leading coefficients.
+
+\begin{proposition}[generic terms]\label{prop:genB}
+Let $g(y)=y^{1/2}(1+y)/(1-y)^2$, where $y^{1/2}$ means $\zeta^{(2k+1)(n+1)/2}$ for $y=\zeta^{2k+1}$. Then $K_k/K_{R_B}=c_k\,g(\zeta^{2k+1})$ with $c_k=\frac12$ for $k<m$ and $c_k=\frac92$ for $k>m$. Consequently
+\[
+\sum_{k\ne m}\frac{K_k}{K_{R_B}}=\frac12\sum_{r=1}^{n-1}g(\zeta^r)+4\sum_{r\ \mathrm{even}}g(\zeta^r)=\frac{n^2-1}{24}+\frac{n^2-1}{6}=\frac{5(n^2-1)}{24}.
+\]
+\end{proposition}
+
+\begin{proof}
+At $q=\zeta$ and $q^n=1$, the ratio of consecutive leading coefficients is
+\[
+\Psi(B)=\frac{q(1-qB)^2(1+q^3B)}{(1+qB)(1-q^3B)^2}=\frac{T_g(q^2B)}{T_g(B)},\qquad T_g(B)=(qB)^{1/2}\frac{1+qB}{(1-qB)^2}.
+\]
+This is valid whenever no factor of the ratio vanishes at $\zeta$, that is, for $1\le k\le m-2$ and $m+2\le k\le n-2$. The values at $k=0,1,m+1,m+2$ are computed directly (Table~\ref{tab:KB}).
+
+For the sum: $2k+1$ runs over the odd residues for $k<m$ and over the even residues for $k>m$. Writing $s=y^{1/2}$, we have $g=\frac12\bigl(s/(1-s)^2+s/(1+s)^2\bigr)$. So Lemma~\ref{lem:pair} gives $\sum_{r=1}^{n-1}g(\zeta^r)=(n^2-1)/12$. Finally $g(\zeta^{n-r})=g(\zeta^r)$ and $r\mapsto n-r$ exchanges parity, so the sum over even $r$ is $(n^2-1)/24$.
+\end{proof}
+
+\begin{proposition}[middle term; computer-assisted]\label{prop:midB}
+$\lc(\mathrm{mid}/R_B)=1$, $b_1=0$ and $b_2=-5(n^2-1)/24$.
+\end{proposition}
+
+\begin{proof}[Method]
+$\mathrm{mid}/R_B$ is a product of $25$ blocks and the factor $1+q^{n^2}$ (Appendix~\ref{app:blocksB}), times the factor $\tilde P(n,m)/(qD(n,m))$. With $y=q^n$, this factor is a rational function of $q$ and $y$ in which numerator and denominator each vanish once at $y=1$:
+\[
+qD=(y^5-1)(q^2y^4-y)+qy^3(y^2-1)^2.
+\]
+Its expansion, with $q=\zeta(1+x)^{1/n}$, has value $1-\zeta$ and first two log-coefficients rational in $\zeta$ and $n$ (Table~\ref{tab:midB}).
+\begin{itemize}[leftmargin=*]
+\item \emph{Value.} The folded block multiplicity is $0$ except for $-1$ at $r=1$, and $(1-\zeta)^{-1}(1-\zeta)=1$.
+\item \emph{Order $1$.} No residue survives the folding.
+\item \emph{Order $2$.} Every $r\in[2,m]$ carries exactly $8h_r(1+h_r)$, so the half-range sum is $4\sum_{r=1}^{n-1}h_r(1+h_r)=-(n^2-1)/3$ by Lemma~\ref{lem:pair}. The residue $r=1$ carries an explicit extra polynomial in $h_1=\zeta/(1-\zeta)$.
+\end{itemize}
+Together with the constants, $b_1$ and $b_2$ become rational functions of the formal variables $\zeta$ and $n$. They simplify exactly to $0$ and $-5(n^2-1)/24$ in every class $n\bmod8$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem B]
+Modulo $\Phi_n^5$, the difference between the two sides is
+\[
+K_{R_B}\Bigl(b_2+\sum_{k\ne m}K_k/K_{R_B}\Bigr)x^4=0,
+\]
+by Propositions~\ref{prop:genB} and~\ref{prop:midB}. The $\Phi_d^2$ part is Lemma~\ref{lem:valB}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:VII}]
+As for Corollary~\ref{cor:Au}, using $T^{\rm VII}_k=(1-q)^2(t_k/2+O(1-q))$, the limit $R_B/(1-q)^2\to p^2\binom{2p-1}{p-1}/2$, and $\binom{2p-1}{p-1}\equiv1\pmod{p^3}$.
+\end{proof}
+
+\section{Remarks and open questions}
+\begin{enumerate}[leftmargin=*]
+\item Theorem~A explains why Au's congruence stops at $p^7$. The $p^8$ term $-3p^7E_{p-5}$ of~\cite{Anon} has no counterpart at $\Phi_n(q)^8$, and the $q$-congruence fails there.
+\item For Au's $q$-analogue of the $1/\pi^2$ series IX, the analogous form $\frac34q^{(1-n)/2}(1-q^n)^2/(1+q^n)$ holds only modulo $\Phi_n^4$. The next coefficient is $(n^2+1)/64$ rather than a multiple of $n^2-1$, so the correct refinement is open.
+\item The computer-assisted steps are explicit symbolic identities. Writing out the segment tables of Appendix~\ref{app:data} by hand for one class would give a fully human-readable proof.
+\end{enumerate}
+
+\appendix
+\section{Certificate data}\label{app:data}
+
+All computations use exact rational arithmetic (SymPy, python-flint). The accompanying scripts reproduce every table.
+
+\subsection{Blocks for Theorem A}\label{app:blocksA}
+With $k=m$ and $N=m+1$, $\mathrm{top}/R$ equals $q^{E_0}$ times the product of $(1-q^{e})^{\mu}$ over
+$e=4n$ ($\mu=1$); $(q^4;q^4)_{n+1}$; $(q;q^2)_N^4$; $(q^{3-2n};q^2)_N^2$; $(q^{2n-1};q^2)_N^2$; $(1-q^{-n})^{-2}$; $(1-q^{2-n})^{-2}$; $(q^2;q^2)_{n+1}^{-2}$; $(q^4;q^4)_N^{-2}$; $(q^4;q^4)_n^{-2}$; $(1-q^4)^{-2}(1-q^4)^{2}$; $(1-q^{2n+2})^4$; $(1-q^{4n+4})^{-1}$; $(1-q^{2n})$; $(1-q^n)^{-4}(1-q^{2n})$ (the last from $R$). Here $E_0=2N^2+4m^2-8m-4-(1-n)$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$n\bmod 8$ & folded mult. & $\zeta$-exponent$/n$ & sign exponent & order-1,2 constants\\\midrule
+$1$ & $0$ & $0$ & $12t-2$ & $0,\ 0$\\
+$3$ & $0$ & $1$ & $12t$ & $0,\ 0$\\
+$5$ & $0$ & $1$ & $12t+2$ & $0,\ 0$\\
+$7$ & $0$ & $2$ & $12t+4$ & $0,\ 0$\\\bottomrule
+\end{tabular}
+\caption{Proposition~\ref{prop:A6}, $n=8t+c$. The multiples of $n$ contribute exactly $1$.}\label{tab:A6}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+$n\bmod 8$ & multiples & $\zeta$-exponent$/n$ & sign exponent\\\midrule
+$1$ & $-4$ & $4t$ & $4t-2$\\
+$3$ & $-4$ & $4t+3$ & $4t-2$\\
+$5$ & $-4$ & $4t+5$ & $4t-6$\\
+$7$ & $-4$ & $4t+8$ & $4t-6$\\\bottomrule
+\end{tabular}
+\caption{The constant $\kappa=K_0/(K_R\,T(\zeta^2))=-4$ in Proposition~\ref{prop:Kgen}. The folded multiplicity is $0$ in every class.}\label{tab:kappa}
+\end{table}
+
+
+\subsection{A worked class: $n=8t+1$}\label{app:worked}
+For $n\equiv1\pmod8$ we list the complete computation behind Proposition~\ref{prop:A6}, so that it can be checked by hand using only Lemma~\ref{lem:factor} and Lemma~\ref{lem:pair}.
+
+Table~\ref{tab:pieces} lists the $40$ \emph{pieces}. Each piece is the part of one block (Appendix~\ref{app:blocksA}) whose exponents $e$ lie in the window $[sn,(s+1)n)$, written in folded coordinates. That is, a residue $e-sn>n/2$ is replaced by $n-(e-sn)$, and the piece is then marked ``mirrored''. The residues of a piece form an arithmetic progression with the stated step. For an element with folded residue $r$, Lemma~\ref{lem:factor} gives its contribution with $\lambda=(r+sn)/n$ and $h=h_r$ if it is not mirrored, and with $\lambda=(n-r+sn)/n$ and $h_{n-r}=-1-h_r$ if it is.
+
+Table~\ref{tab:segments} lists the $8$ segments of $[1,m]$ obtained by intersecting the pieces with the residue classes mod $4$. For each segment it gives the covering pieces and their total multiplicity, which is always $0$. It also gives the constant terms at orders $1$ and $2$. The coefficients of $h_r$ and $h_r^2$ vanish identically in $(r,t)$ on every segment, so only these constants remain. The last column sums the constants over the segment.
+
+\begingroup\small
+\input{tabA_pieces}
+\captionof{table}{Pieces for $\mathrm{top}/R$, $n=8t+1$.}\label{tab:pieces}
+\input{tabA_segments}
+\captionof{table}{Segments for $\mathrm{top}/R$, $n=8t+1$, with $r$ the folded residue.}\label{tab:segments}
+\endgroup
+
+\emph{Totals.} The segment sums add up to $-8t/(8t+1)$ at order $1$ and $4t/(8t+1)$ at order $2$. The multiples of $n$ occur in ten blocks, with\[(s,\mu)=(4,1),(4,1),(1,4),(1,2),(1,-2),(2,-2),(4,-2),(2,1),(1,-4),(2,1).\] By Lemma~\ref{lem:factor}(2) they contribute $0$ at both orders, and their product of leading factors $(-s)^\mu$ is $1$. After the negative exponents are converted, the monomial is $q^{n-1}=q^{8t}$, which contributes $8t/(8t+1)$ and $-4t/(8t+1)$. Hence $b_1=b_2=0$ for $n\equiv1\pmod8$, as claimed. The other three classes are handled identically; their tables are produced by \texttt{tables2.py}.
+
+\subsection{Blocks for Theorem B}\label{app:blocksB}
+The block lists for $\mathrm{mid}/R_B$ and for the row terms at $k=0,1,m+1,m+2$ are given in the scripts \texttt{vii\_symb.py} and \texttt{vii\_rowterm.py}. They were validated against direct expansion of the definitions for $n=13,15,17,21$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+quantity & value\\\midrule
+$\zeta$-exponent & $n(3n+1)/4$ ($n\equiv1,5$), $n(3n+7)/4$ ($n\equiv3,7\bmod 8$)\\
+sign exponent & $(n-1)/2$ or $(n-7)/2$ (even)\\
+local factor & $(1-\zeta)^{-1}$ at $r=1$\\
+$\tilde P/(qD)$: value, $L_1$, $L_2$ & $1-\zeta$,\quad $\dfrac{n\zeta+n+\zeta}{n(\zeta-1)}$,\quad $-\dfrac{n^2\zeta^2+4n^2\zeta-n^2+n\zeta^2+3n\zeta+\zeta}{2n^2(\zeta-1)^2}$\\
+result & $b_1=0$,\quad $b_2=-5(n^2-1)/24$\\\bottomrule
+\end{tabular}
+\caption{Proposition~\ref{prop:midB}.}\label{tab:midB}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+$k$ & multiples & $\zeta^{E}$ & local factor & $\lc(\tilde P)/\lc(D)$\\\midrule
+$0$ & $1/2$ & $w$ & $(1-\zeta^2)/(1-\zeta)^4$ & $1-\zeta$\\
+$1$ & $1/2$ & $w\zeta^3$ & $(1-\zeta^6)/((1-\zeta)(1-\zeta^3)^3)$ & $(1-\zeta)/\zeta^2$\\
+$m+1$ & $9/2$ & $\zeta^2$ & $(1-\zeta^4)/((1-\zeta)(1-\zeta^2)^3)$ & $(1-\zeta)/\zeta$\\
+$m+2$ & $9/2$ & $\zeta^5$ & $(1-\zeta^8)/((1-\zeta)(1-\zeta^4)^3)$ & $(1-\zeta)/\zeta^3$\\\bottomrule
+\end{tabular}
+\caption{Proposition~\ref{prop:genB}, with $w=\zeta^{(n+1)/2}$. In every class the product equals $c_k\,g(\zeta^{2k+1})$. At $k=m+1$, $\tilde P$ and $D$ each have order $1$.}\label{tab:KB}
+\end{table}
+
+\begin{thebibliography}{99}
+\bibitem{AuJSC} K.~C.~Au, \emph{Wilf--Zeilberger seeds and non-trivial hypergeometric identities}, J.~Symbolic Comput.\ 130 (2025), 102421.
+\bibitem{Au} K.~C.~Au, \emph{$q$-analogues of Wilf--Zeilberger seeds and Ramanujan $1/\pi^k$-formulas}, arXiv:2403.04555v3.
+\bibitem{GS19} V.~J.~W.~Guo and M.~J.~Schlosser, \emph{Proof of a basic hypergeometric supercongruence modulo the fifth power of a cyclotomic polynomial}, J.~Difference Equ.\ Appl.\ (2019); arXiv:1812.11659.
+\bibitem{GZ19} V.~J.~W.~Guo and W.~Zudilin, \emph{A $q$-microscope for supercongruences}, Adv.\ Math.\ 346 (2019), 329--358.
+\bibitem{Anon} Anonymous, \emph{$p$-adic analogues of Ramanujan-type $1/\pi^k$ series from Au's Wilf--Zeilberger seeds: proofs, reductions, and a conjecture}, preprint, Zenodo, 2026; doi:10.5281/zenodo.24769400.
+\bibitem{Straub} A.~Straub, \emph{A $q$-analog of Ljunggren's binomial congruence}, Discrete Math.\ Theor.\ Comput.\ Sci.\ Proc.\ AO (FPSAC 2011), 897--902; doi:10.46298/dmtcs.2962.
+\bibitem{Zud09} W.~Zudilin, \emph{Ramanujan-type supercongruences}, J.~Number Theory 129 (2009), 1848--1857.
+\end{thebibliography}
+
+\end{document}
