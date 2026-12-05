@@ -63,12 +63,12 @@ For every odd $n>1$,
 The same congruence holds modulo $\Phi_n(q)^7$ for the sum over $0\le k\le m$.
 \end{theoremA}
 
-The modulus has exact order $7$ at $\Phi_n(q)$: we checked that the congruence fails modulo $\Phi_n(q)^8$ for $n=3,5,\dots,13$, and that the next coefficient is nonzero for all tested $n\le71$. This matches the classical picture, where the next term $-3p^7E_{p-5}$~\cite{Anon} involves an Euler number and has no $q$-analogue of this shape.
+The modulus has exact order $7$ at $\Phi_n(q)$: we checked that the congruence fails modulo $\Phi_n(q)^8$ for $n=3,5,\dots,13$, and that the next coefficient is nonzero for all tested $n\le71$. This matches the classical picture, where the conjectured next term $-3p^7E_{p-5}$~\cite[Conjecture~8.14]{Anon} involves an Euler number and has no $q$-analogue of this shape.
 
 \begin{corollary}\label{cor:Au}
 For every prime $p\ge5$, $\displaystyle\sum_{k=0}^{p-1}\frac{(\frac12)_k^7}{k!^7}\frac{(6k+1)(28k^2+8k+1)}{64^k}\equiv\Leg{-1}{p}p^3\pmod{p^7}$.
 \end{corollary}
-This is Au's conjecture~\cite{Au}. It was proved in the stronger form $\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}$ in~\cite{Anon}; the point of Corollary~\ref{cor:Au} is that it now follows from a $q$-congruence valid for all odd $n$.
+This is Au's conjecture~\cite{Au}. It was proved in~\cite{Anon} by $p$-adic methods, where the stronger form $\Leg{-1}{p}p^3-3p^7E_{p-5}\pmod{p^8}$ is conjectured and checked for $13\le p<300$~\cite[Conjecture~8.14]{Anon}. The point of Corollary~\ref{cor:Au} is that the congruence modulo $p^7$ now follows from a $q$-congruence valid for all odd $n$.
 
 \subsection{Guillera's series}
 Au's $q$-analogue~\cite[Example~VII]{Au} of
@@ -344,7 +344,7 @@ As for Corollary~\ref{cor:Au}, using $T^{\rm VII}_k=(1-q)^2(t_k/2+O(1-q))$, the 
 
 \section{Remarks and open questions}
 \begin{enumerate}[leftmargin=*]
-\item Theorem~A explains why Au's congruence stops at $p^7$. The $p^8$ term $-3p^7E_{p-5}$ of~\cite{Anon} has no counterpart at $\Phi_n(q)^8$, and the $q$-congruence fails there.
+\item Theorem~A suggests why Au's congruence stops at $p^7$. The conjectured $p^8$ term $-3p^7E_{p-5}$ of~\cite[Conjecture~8.14]{Anon} has no counterpart at $\Phi_n(q)^8$, and the $q$-congruence fails there.
 \item For Au's $q$-analogue of the $1/\pi^2$ series IX, the analogous form $\frac34q^{(1-n)/2}(1-q^n)^2/(1+q^n)$ holds only modulo $\Phi_n^4$. The next coefficient is $(n^2+1)/64$ rather than a multiple of $n^2-1$, so the correct refinement is open.
 \item The computer-assisted steps are explicit symbolic identities. Writing out the segment tables of Appendix~\ref{app:data} by hand for one class would give a fully human-readable proof.
 \end{enumerate}
